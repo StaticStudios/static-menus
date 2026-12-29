@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 public class TemplatedMenu implements Menu {
+    private final ButtonTicker ticker = new ButtonTicker();
     private final Component inventoryTitle;
     private final String id;
     private final Map<Action, List<ViewerAction>> actions;
@@ -119,6 +120,6 @@ public class TemplatedMenu implements Menu {
 
     @Override
     public void tick() {
-        buttons.forEach(Button::tick);
+        ticker.tick(this, inventory, this::getButton);
     }
 }

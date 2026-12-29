@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 public class PagedMenu implements Menu {
+    private final ButtonTicker ticker = new ButtonTicker();
     private final Component inventoryTitle;
     private final String id;
     private final Map<Action, List<ViewerAction>> actions;
@@ -155,16 +156,7 @@ public class PagedMenu implements Menu {
 
     @Override
     public void tick() {
-        boolean update = false;
-        for (Button button : buttons) {
-            if (button.tick()) {
-                update = true;
-            }
-        }
-
-        if (update) {
-            updateInventory();
-        }
+        ticker.tick(this, currentPageInventory, this::getButton);
     }
 
     private int getPlaceholderCount() {

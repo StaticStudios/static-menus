@@ -11,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.List;
+import java.util.function.IntFunction;
 
 public interface Button {
     Button BACK = new BackButton();
@@ -35,6 +36,19 @@ public interface Button {
      */
     static MutableButton fromItemStack(ItemStack itemStack) {
         return new MutableButton(itemStack, new HashMap<>());
+    }
+
+    /**
+     * Cycle through buttons, starting with frame zero. Each frame is created once, on first display.
+     * Clicks and updates go to the visible frame. Create a new cycle for each independent menu.
+     *
+     * @param frameCount number of frames, at least one
+     * @param ticksPerFrame visible menu ticks per frame, at least one
+     * @param frameFactory creates a button for a zero-based frame index
+     * @return a button that loops through the frames in order
+     */
+    public static Button cycling(int frameCount, int ticksPerFrame, IntFunction<? extends Button> frameFactory) {
+        return new CyclingButton(frameCount, ticksPerFrame, frameFactory);
     }
 
     /**
@@ -70,7 +84,9 @@ public interface Button {
     void invokeActions(@NotNull Action action, @NotNull Menu menu, @NotNull MenuViewer viewer);
 
     /**
-     * Tick this button's update action(s)
+     * Tick this button's update actions once per visible menu tick.
+     *
+     * @return true to refresh the slots displaying this button
      */
     boolean tick();
 
