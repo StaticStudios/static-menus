@@ -67,7 +67,17 @@ publishing {
 
 
 dependencies {
-    compileOnly "io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT"
+    def paperApi = "io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT"
+    compileOnly paperApi
+    testImplementation paperApi
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.mockito:mockito-core:5.20.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
 }
 
 def targetJavaVersion = 21

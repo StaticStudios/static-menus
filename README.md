@@ -25,3 +25,20 @@ dependencies {
   implementation "net.staticstudios:menus:VERSION_HERE"
 }
 ```
+
+## Cycling buttons
+
+Create a cycle when you build a viewer's menu. Supply the number of frames, how many ticks each one stays visible, and a function that builds a button for a zero-based index.
+
+```java
+List<Material> icons = List.of(Material.IRON_INGOT, Material.GOLD_INGOT, Material.DIAMOND);
+Button preview = Button.cycling(icons.size(), 20, index -> Button.builder().simple()
+        .material(icons.get(index))
+        .name("Option " + (index + 1))
+        .onClick(viewer -> viewer.sendMessage("Selected option " + (index + 1)))
+        .build());
+```
+
+Each frame is built on first display and reused on later loops. Clicks and updates go to the visible frame. A cycle pauses on other pages and resumes when you return. Reusing one button in multiple slots keeps those slots in sync. Create separate cycles for independent viewers.
+
+Menus call `tick()` once per visible button instance each tick. Returning `true` refreshes the slots showing that button. In paged menus, off-screen buttons no longer receive updates. Keep work that must run continuously outside the menu.

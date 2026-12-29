@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.function.Predicate;
 
 public class InteractableMenu implements Menu {
+    private final ButtonTicker ticker = new ButtonTicker();
     private final Component inventoryTitle;
     private final String id;
     private final Map<Action, List<ViewerAction>> actions;
@@ -147,11 +148,7 @@ public class InteractableMenu implements Menu {
 
     @Override
     public void tick() {
-        for (Button button : buttons) {
-            if (button != null) {
-                button.tick();
-            }
-        }
+        ticker.tick(this, inventory, slot -> template.charAt(slot) == marker ? null : buttons[slot]);
     }
 
     public List<ItemStack> getItems() {
