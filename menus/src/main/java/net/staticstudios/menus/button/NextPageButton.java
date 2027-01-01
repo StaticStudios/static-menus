@@ -5,8 +5,6 @@ import net.staticstudios.menus.StaticMenus;
 import net.staticstudios.menus.menu.Menu;
 import net.staticstudios.menus.menu.PagedMenu;
 import net.staticstudios.menus.viewer.MenuViewer;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -21,13 +19,7 @@ public class NextPageButton implements Button {
     @Nullable
     @Override
     public ItemStack getItemRepresentation(MenuViewer viewer, Menu menu) {
-        ItemStack item = new ItemStack(Material.SPECTRAL_ARROW);
-        item.editMeta(meta -> {
-            meta.displayName(StaticMenus.getMiniMessage().deserialize("<yellow>Next page"));
-            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-        });
-
-        return item;
+        return StaticMenus.getNavigationOptions().nextPage(viewer).buildNavigationItem();
     }
 
     @Override

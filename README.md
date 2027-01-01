@@ -40,6 +40,30 @@ Button shop = Button.builder().simple()
 
 Omit `itemModel` or pass `null` to use the default model.
 
+## Navigation buttons
+
+Pass `NavigationOptions` to `StaticMenus.enable` to style the built-in Back, Previous page and Next page buttons. The original three-argument overload keeps the default arrows.
+
+```java
+NavigationOptions navigation = NavigationOptions.builder()
+        .back((viewer, button) -> button
+                .material(Material.PAPER)
+                .itemModel(new NamespacedKey("static", "menu/back"))
+                .name("<red>Go Back")
+                .description("<gray>Return to the previous menu."))
+        .previousPage((viewer, button) -> button
+                .material(Material.PAPER)
+                .itemModel(new NamespacedKey("static", "menu/previous")))
+        .nextPage((viewer, button) -> button
+                .material(Material.PAPER)
+                .itemModel(new NamespacedKey("static", "menu/next")))
+        .build();
+
+StaticMenus.enable(this, MiniMessage.miniMessage(), MenuViewer::wrap, navigation);
+```
+
+Each callback receives a fresh mutable button builder with the default material and name. Leave it unchanged for viewers who need the default arrow, or omit a callback to keep that control unchanged for everyone. StaticMenus builds the item, handles clicks and hides controls when there is nowhere to navigate.
+
 ## Cycling buttons
 
 Create a cycle when you build a viewer's menu. Supply the number of frames, how many ticks each one stays visible, and a function that builds a button for a zero-based index.
