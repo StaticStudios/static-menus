@@ -7,9 +7,11 @@ import net.staticstudios.menus.StaticMenus;
 import net.staticstudios.menus.action.ButtonAction;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -20,6 +22,7 @@ public class PlayerSkullButtonBuilder implements Cloneable, ButtonBuilder {
     private final List<ButtonUpdateAction<SimpleButton>> updateActions = new ArrayList<>();
     private Component name;
     private List<Component> description = new ArrayList<>();
+    private @Nullable NamespacedKey itemModel;
     private boolean enchanted = false;
     private int amount = 1;
     private PlayerProfile playerProfile;
@@ -113,6 +116,14 @@ public class PlayerSkullButtonBuilder implements Cloneable, ButtonBuilder {
     public PlayerSkullButtonBuilder amount(int amount) {
         PlayerSkullButtonBuilder builder = clone();
         builder.amount = amount;
+
+        return builder;
+    }
+
+    @Override
+    public PlayerSkullButtonBuilder itemModel(@Nullable NamespacedKey itemModel) {
+        PlayerSkullButtonBuilder builder = clone();
+        builder.itemModel = itemModel;
 
         return builder;
     }
@@ -254,6 +265,10 @@ public class PlayerSkullButtonBuilder implements Cloneable, ButtonBuilder {
 
             meta.displayName(name);
             meta.lore(description);
+
+            if (itemModel != null) {
+                meta.setItemModel(itemModel);
+            }
 
             if (enchanted) {
                 meta.setEnchantmentGlintOverride(true);

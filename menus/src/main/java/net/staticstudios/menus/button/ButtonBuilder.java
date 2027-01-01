@@ -2,6 +2,8 @@ package net.staticstudios.menus.button;
 
 import net.kyori.adventure.text.Component;
 import net.staticstudios.menus.action.ButtonAction;
+import org.bukkit.NamespacedKey;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -40,6 +42,14 @@ public interface ButtonBuilder {
     ButtonBuilder description(String description);
 
     ButtonBuilder amount(int amount);
+
+    /**
+     * Sets the item model used to display this button.
+     *
+     * @param itemModel the resource pack's item model key, or {@code null} to use the default model
+     * @return the builder
+     */
+    public ButtonBuilder itemModel(@Nullable NamespacedKey itemModel);
 
     ButtonBuilder enchanted(boolean enchanted);
 
