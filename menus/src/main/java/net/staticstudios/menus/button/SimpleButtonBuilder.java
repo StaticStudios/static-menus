@@ -4,7 +4,9 @@ import net.kyori.adventure.text.Component;
 import net.staticstudios.menus.StaticMenus;
 import net.staticstudios.menus.action.ButtonAction;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,6 +21,7 @@ public class SimpleButtonBuilder implements Cloneable, ButtonBuilder {
     private Component name;
     private List<Component> description = new ArrayList<>();
     private Material material = null;
+    private @Nullable NamespacedKey itemModel;
     private boolean enchanted = false;
     private int amount = 1;
 
@@ -127,6 +130,14 @@ public class SimpleButtonBuilder implements Cloneable, ButtonBuilder {
         return builder;
     }
 
+    @Override
+    public SimpleButtonBuilder itemModel(@Nullable NamespacedKey itemModel) {
+        SimpleButtonBuilder builder = clone();
+        builder.itemModel = itemModel;
+
+        return builder;
+    }
+
     /**
      * Set if the button should be enchanted
      *
@@ -205,6 +216,10 @@ public class SimpleButtonBuilder implements Cloneable, ButtonBuilder {
         itemStack.editMeta(meta -> {
             meta.displayName(name);
             meta.lore(description);
+
+            if (itemModel != null) {
+                meta.setItemModel(itemModel);
+            }
 
             if (enchanted) {
                 meta.setEnchantmentGlintOverride(true);

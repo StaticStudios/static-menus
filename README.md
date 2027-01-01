@@ -26,6 +26,20 @@ dependencies {
 }
 ```
 
+## Button item models
+
+Use `itemModel` on a simple or player head button to choose an icon from a resource pack. This example uses the item definition at `assets/static/items/menu/shop.json`.
+
+```java
+Button shop = Button.builder().simple()
+        .material(Material.EMERALD)
+        .itemModel(new NamespacedKey("static", "menu/shop"))
+        .name("Shop")
+        .build();
+```
+
+Omit `itemModel` or pass `null` to use the default model.
+
 ## Cycling buttons
 
 Create a cycle when you build a viewer's menu. Supply the number of frames, how many ticks each one stays visible, and a function that builds a button for a zero-based index.
