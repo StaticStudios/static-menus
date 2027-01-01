@@ -4,6 +4,7 @@ import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.staticstudios.menus.history.MenuHistory;
 import net.staticstudios.menus.listener.MenuListener;
 import net.staticstudios.menus.menu.Menu;
+import net.staticstudios.menus.options.NavigationOptions;
 import net.staticstudios.menus.parser.MenuRegistry;
 import net.staticstudios.menus.parser.YamlMenuParser;
 import net.staticstudios.menus.viewer.MenuViewer;
@@ -14,6 +15,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 
 public class StaticMenus {
@@ -23,8 +25,15 @@ public class StaticMenus {
     private static MiniMessage miniMessage;
     private static MenuRegistry registry;
     private static YamlMenuParser parser;
+    private static NavigationOptions navigationOptions = NavigationOptions.builder().build();
 
     public static void enable(JavaPlugin plugin, MiniMessage miniMessage, Function<Player, MenuViewer> getViewerFunction) {
+        enable(plugin, miniMessage, getViewerFunction, NavigationOptions.builder().build());
+    }
+
+    public static void enable(JavaPlugin plugin, MiniMessage miniMessage, Function<Player, MenuViewer> getViewerFunction,
+                              NavigationOptions navigationOptions) {
+        StaticMenus.navigationOptions = Objects.requireNonNull(navigationOptions, "navigationOptions");
         StaticMenus.plugin = plugin;
         StaticMenus.getViewerFunction = getViewerFunction;
         StaticMenus.miniMessage = miniMessage;
@@ -40,6 +49,10 @@ public class StaticMenus {
             }
             menu.tick();
         }), 1, 1);
+    }
+
+    public static NavigationOptions getNavigationOptions() {
+        return navigationOptions;
     }
 
     public static JavaPlugin getPlugin() {

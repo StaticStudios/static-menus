@@ -5,8 +5,6 @@ import net.staticstudios.menus.StaticMenus;
 import net.staticstudios.menus.action.ButtonAction;
 import net.staticstudios.menus.menu.Menu;
 import net.staticstudios.menus.viewer.MenuViewer;
-import org.bukkit.Material;
-import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -22,13 +20,7 @@ public class BackButton implements Button {
         if (StaticMenus.getHistory(viewer).size() <= 1) {
             return menu.getOptions().defaultPlaceholder().getItemRepresentation(viewer, menu);
         }
-        ItemStack item = new ItemStack(Material.ARROW);
-        item.editMeta(meta -> {
-            meta.displayName(StaticMenus.getMiniMessage().deserialize("<red>Go Back"));
-            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
-        });
-
-        return item;
+        return StaticMenus.getNavigationOptions().back(viewer).buildNavigationItem();
     }
 
     @Override

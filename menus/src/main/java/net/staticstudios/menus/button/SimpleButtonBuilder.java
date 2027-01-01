@@ -5,7 +5,9 @@ import net.staticstudios.menus.StaticMenus;
 import net.staticstudios.menus.action.ButtonAction;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -208,8 +210,21 @@ public class SimpleButtonBuilder implements Cloneable, ButtonBuilder {
 
     @Override
     public Button build() {
-        if (material == null) throw new IllegalStateException("Material must be set");
-        if (name == null) throw new IllegalStateException("Name must be set");
+        ItemStack itemStack = buildItem(meta -> meta.setMaxStackSize(99));
+        return new SimpleButton(itemStack, actions, updateActions);
+    }
+
+    protected ItemStack buildNavigationItem() {
+        return buildItem(meta -> meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP));
+    }
+
+    private ItemStack buildItem(Consumer<ItemMeta> finish) {
+        if (material == null) {
+            throw new IllegalStateException("Material must be set");
+        }
+        if (name == null) {
+            throw new IllegalStateException("Name must be set");
+        }
 
         ItemStack itemStack = new ItemStack(material);
 
@@ -225,12 +240,11 @@ public class SimpleButtonBuilder implements Cloneable, ButtonBuilder {
                 meta.setEnchantmentGlintOverride(true);
             }
 
-            meta.setMaxStackSize(99);
+            finish.accept(meta);
         });
 
         itemStack.setAmount(amount);
-
-        return new SimpleButton(itemStack, actions, updateActions);
+        return itemStack;
     }
 
 
